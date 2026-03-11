@@ -1,0 +1,53 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+    effort_controller:
+      type: effort_controllers/JointGroupEffortController
+
+    fault_reset_controller:
+      # type: forward_command_controller/ForwardCommandController
+      type: gpio_controllers/GpioCommandController
+
+trajectory_controller:
+  ros__parameters:
+    joints:
+      - joint_1
+    command_interfaces:
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+
+    gains:
+      joint_1: {p: 10.0, i: 0.5, d: 0.05}
+
+velocity_controller:
+  ros__parameters:
+    joints:
+      - joint_1
+
+effort_controller:
+  ros__parameters:
+    joints:
+      - joint_1
+
+fault_reset_controller:
+  ros__parameters:
+    # type: gpio_controllers/GpioCommandController
+    gpios:
+      - joint_1
+    command_interfaces:
+      joint_1:
+        - interfaces:
+          - reset_fault
+

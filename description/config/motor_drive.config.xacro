@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="motor_drive">
+
+  <link name="world"/>
+
+  <link name="link_1">
+    <visual>
+      <geometry>
+        <cylinder length="0.1" radius="0.05"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="joint_1" type="continuous">
+    <parent link="world"/>
+    <child link="link_1"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="70.0" lower="-10.57" upper="10.57" velocity="5.0"/>
+  </joint>
+
+  <xacro:include filename="$(find aros_servo_ros2)/description/ros2_control/aros_servo.ros2_contro.xacro" />
+
+  <xacro:motor_drive/>
+</robot>

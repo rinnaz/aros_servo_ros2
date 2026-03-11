@@ -1,0 +1,32 @@
+# Configuration file for Maxon EPOS4 50/5 drive
+vendor_id: 0x00000e18
+product_id: 0x80000300 # Product code
+# assign_activate: 0x0300 # DC Synch register
+auto_fault_reset: false # true = automatic fault reset, false = fault reset on rising edge command interface "reset_fault"
+
+sdo: # sdo data to be transferred at drive startup
+  - { index: 0x60C2, sub_index: 1, type: uint8, value: 10 } # Set interpolation time for cyclic modes to 10 ms
+  - { index: 0x60DA, sub_index: 0, type: uint32, value: 0 } # Disable cyclic counters and toggle bits
+  # - { index: 0x60C2, sub_index: 2, type: int8, value: -3 } # Set base 10-3s
+
+rpdo:                           # RxPDO: master → drive  (drive receives)
+  - index: 0x1603
+    channels:
+      - {index: 0x6040, sub_index: 0x00, type: uint16, default: 0}
+      - {index: 0x6060, sub_index: 0x00, type: int8,   default: 9}
+      - {index: 0x6083, sub_index: 0x00, type: uint32, default: 1000}
+      - {index: 0x60FF, sub_index: 0x00, type: int32,  default: 0, command_interface: velocity, factor: 166886.053608}
+      - {index: 0x60B2, sub_index: 0x00, type: int16,  default: 0, command_interface: effort, factor: 60} # adjust for specific motor
+      - {index: 0x6071, sub_index: 0x00, type: int16,  default: 0}
+
+tpdo:                           # TxPDO: drive → master  (drive sends)
+  - index: 0x1A03
+    channels:
+      - {index: 0x6041, sub_index: 0x00, type: uint16}
+      - {index: 0x603F, sub_index: 0x00, type: uint16}
+      - {index: 0x6061, sub_index: 0x00, type: int8}
+      - {index: 0x6064, sub_index: 0x00, type: int32, state_interface: position, factor: 0.00000599211}
+      - {index: 0x606C, sub_index: 0x00, type: int32, state_interface: velocity, factor: 0.00000599211}
+      - {index: 0x6077, sub_index: 0x00, type: int16, state_interface: effort, factor: 0.017} # adjust for specific motor
+      - {index: 0x6000, sub_index: 0x03, type: uint32}
+

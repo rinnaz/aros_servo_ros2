@@ -2,22 +2,7 @@
 
 ## Dependencies
 
-Install IgH Etherlab EtherCAT master and clone ethercat_driver_ros2 to your ROS2 workspace.
-Also install following ROS2 dependencies:
-
-```sh
-# Example for ROS Jazzy
-
-sudo apt install ros-jazzy-joint-trajectory-controller \
-ros-jazzy-joint-state-broadcaster \
-ros-jazzy-ros2-control \
-ros-jazzy-ros2-controllers \
-ros-jazzy-trajectory-msgs \
-ros-jazzy-ros2-controllers \
-ros-jazzy-controller-manager \
-ros-jazzy-controller-interface \
-ros-jazzy-gpio-controllers
-```
+Install IgH Etherlab EtherCAT master and clone [ethercat_driver_ros2](https://github.com/ICube-Robotics/ethercat_driver_ros2) to your ROS2 workspace.
 
 # Configure
 

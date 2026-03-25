@@ -1,4 +1,4 @@
-# Configuration file for Maxon EPOS4 50/5 drive
+# Configuration file for AROS servo drive
 vendor_id: 0x00000e18
 product_id: 0x80000300 # Product code
 # assign_activate: 0x0300 # DC Synch register
